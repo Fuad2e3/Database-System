@@ -113,6 +113,6 @@ Investment-Management-System/
 Distributed under the MIT License. See `LICENSE` for more information.
 
 <p align="center">
-  Developed with ❤️ by <b>Team Softece</b><br>
+  Developed with ❤️ by <b>Fuad</b><br>
   <i>Database System | Green University of Bangladesh</i>
 </p>
