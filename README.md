@@ -1,118 +1,103 @@
+<div align="center">
+
 # 💹 Investment Management System (IMS)
+### **Desktop Financial Portfolio & MySQL Relational Persistence Engine**
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Platform-Android%20%7C%20Desktop-green?style=for-the-badge&logo=android" alt="Platform">
-  <img src="https://img.shields.io/badge/Language-Java-orange?style=for-the-badge&logo=openjdk" alt="Language">
-  <img src="https://img.shields.io/badge/UI%20Framework-JavaFX-blue?style=for-the-badge" alt="UI Framework">
-  <img src="https://img.shields.io/badge/Database-MySQL-blue?style=for-the-badge&logo=mysql" alt="Database">
-  <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="License">
-</p>
+[![Platform](https://img.shields.io/badge/Platform-Desktop_JavaFX-blue?style=for-the-badge&logo=openjdk&logoColor=white)](https://openjfx.io/)
+[![Language](https://img.shields.io/badge/Language-Java_22-ED8B00?style=for-the-badge&logo=java&logoColor=white)](https://www.oracle.com/java/)
+[![Database](https://img.shields.io/badge/Database-MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![Build](https://img.shields.io/badge/Build-Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)](https://maven.apache.org/)
+[![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
 
-**The Ultimate AI-Powered Smart Investment Ecosystem.**  
-Empowering investors with real-time tracking, profit calculation, and seamless database integration.
+**Empowering investors with transactional portfolio tracking, profit calculation, and secure database persistence.**
+
+---
+
+[Explore Features](#-key-features) • [Project Structure](#-project-structure) • [Tech Stack](#-tech-stack) • [Database Setup](#-getting-started)
+
+</div>
 
 ---
 
 ## 📖 Overview
-
-The **Investment Management System (IMS)** is a robust JavaFX application designed to help users manage their financial investments with ease. Whether you are tracking savings, calculating potential returns, or managing multiple portfolios, IMS provides a clean and intuitive interface for all your financial needs.
-
-Originally developed as part of a database systems project, this application showcases the integration of modern UI components with reliable MySQL persistence.
-
-## ✨ Key Features
-
-- **👤 User Registration**: Securely register users with name and registration numbers.
-- **💰 Investment Tracking**: Deposit and withdraw funds with real-time balance updates.
-- **📈 Profit Calculator**: Simulate and calculate potential profits based on percentage growth.
-- **🗄️ Database Persistence**: All data is stored securely in a MySQL database for long-term tracking.
-- **🎨 Modern UI**: Built with JavaFX and JFoenix for a responsive and professional look.
-
-## 🛠️ Tech Stack
-
-- **Language:** Java 22 (OpenJDK)
-- **Framework:** JavaFX 22
-- **Build Tool:** Maven
-- **Database:** MySQL
-- **Library:** JFoenix (Material Design components)
+The **Investment Management System (IMS)** is an enterprise desktop financial tracking application engineered using **JavaFX 22** and **MySQL**. Developed by **Softece** as part of the Database Systems curriculum at **Green University of Bangladesh**, it provides an intuitive graphical interface for registering client portfolios, tracking capital injections, calculating compounded return on investments (ROI), and persisting financial records.
 
 ---
 
-## 📂 Project Structure
+## ✨ Key Features
+
+- 👤 **Client Registration:** Secure onboarding with automated unique registration numbers and profile management.
+- 💰 **Deposit & Withdrawal Ledger:** Real-time capital balance adjustments with transactional integrity.
+- 📈 **Yield & ROI Calculator:** Interactive simulations predicting compound profits across customized investment horizons.
+- 🗄️ **Relational MySQL Persistence:** ACID-compliant tables handling client transactions and audit histories.
+- 🎨 **Material Design Desktop UI:** Modern components powered by JavaFX and JFoenix styling tokens.
+
+---
+
+## 📁 Project Structure
 
 ```text
-Investment-Management-System/
-├── src/
-│   ├── main/
-│   │   ├── java/
-│   │   │   └── com/softece/ims/
-│   │   │       ├── DatabaseConnector.java  # JDBC Connection logic
-│   │   │       ├── DatabaseQuery.java      # CRUD operations
-│   │   │       ├── Investment.java         # Investment Model
-│   │   │       ├── Main.java               # Application Entry Point
-│   │   │       ├── MainController.java     # UI Logic & Event Handling
-│   │   │       ├── ProfitCalculator.java   # Business Logic
-│   │   │       └── User.java               # User Model
-│   │   └── resources/
-│   │       └── com/softece/ims/
-│   │           └── main.fxml               # UI Layout (FXML)
-├── pom.xml                                 # Maven dependencies
-└── mvnw                                    # Maven wrapper
+Database-System/
+├── src/main/java/com/softece/ims/
+│   ├── DatabaseConnector.java  # JDBC Connection pooling & credentials
+│   ├── DatabaseQuery.java      # Parameterized SQL CRUD queries
+│   ├── Investment.java         # Financial portfolio model
+│   ├── Main.java               # JavaFX Application launch cycle
+│   ├── MainController.java     # Event handling & UI view dispatchers
+│   ├── ProfitCalculator.java   # Financial compound formulas
+│   └── User.java               # Client account model
+├── src/main/resources/com/softece/ims/
+│   └── main.fxml               # JavaFX declarative XML layout
+├── pom.xml                     # Maven dependencies & plugins
+├── mvnw                        # Maven wrapper script
+└── README.md                   # System documentation
 ```
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology | Purpose |
+| :--- | :--- | :--- |
+| **Language** | Java 22 (OpenJDK) | Core object-oriented business logic |
+| **GUI Framework** | JavaFX 22 + JFoenix | Responsive desktop interface with Material Design |
+| **Database** | MySQL 8.x | Relational ACID database with JDBC connectivity |
+| **Build System** | Apache Maven (mvnw) | Automated dependency management |
 
 ---
 
 ## 🚀 Getting Started
 
-### Prerequisites
+### 1. Database Initialization
+Execute the following schema in your MySQL instance:
+```sql
+CREATE DATABASE InversmentManagementSystem;
+USE InversmentManagementSystem;
 
-- **Java Development Kit (JDK) 22** or higher.
-- **MySQL Server** running locally.
-- **Maven** (optional, wrapper included).
+CREATE TABLE registration (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    regNumber INT NOT NULL,
+    name VARCHAR(255) NOT NULL
+);
+```
 
-### Database Setup
+### 2. Configure Credentials
+Update [`DatabaseConnector.java`](file:///c:/Users/fuadk/Documents/GitHub/DEMO/Database-System/src/main/java/com/softece/ims/DatabaseConnector.java) with your MySQL connection credentials.
 
-1. Open your MySQL terminal or Workbench.
-2. Create the database:
-   ```sql
-   CREATE DATABASE InversmentManagementSystem;
-   ```
-3. Create the `users` table:
-   ```sql
-   USE InversmentManagementSystem;
-   CREATE TABLE registration (
-       id INT AUTO_INCREMENT PRIMARY KEY,
-       regNumber INT NOT NULL,
-       name VARCHAR(255) NOT NULL
-   );
-   ```
-
-### Installation & Run
-
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/fuadk/Database-System.git
-   cd Database-System/Investment-Management-System
-   ```
-
-2. **Configure Database**:
-   Update `DatabaseConnector.java` with your MySQL username and password if different from default:
-   ```java
-   private static final String ADMIN = "root";
-   private static final String PASSWORD = "";
-   ```
-
-3. **Run the application**:
-   ```bash
-   ./mvnw clean javafx:run
-   ```
+### 3. Run Application
+```bash
+./mvnw clean javafx:run
+```
 
 ---
 
 ## 📄 License
-
 Distributed under the MIT License. See `LICENSE` for more information.
 
-<p align="center">
-  Developed with ❤️ by <b>Fuad</b><br>
-  <i>Database System | Green University of Bangladesh</i>
-</p>
+<div align="center">
+
+**Developed with ❤️ by Fuad**  
+*Developed by Softece*  
+*Database System | Green University of Bangladesh*
+
+</div>
