@@ -13,7 +13,7 @@
 
 ---
 
-[Explore Features](#-key-features) • [Project Structure](#-project-structure) • [Tech Stack](#-tech-stack) • [Database Setup](#-getting-started)
+[Explore Features](#-key-features) • [Project Structure](#-project-structure) • [Tech Stack](#-tech-stack)
 
 </div>
 
@@ -66,38 +66,11 @@ Database-System/
 
 ---
 
-## 🚀 Getting Started
-
-### 1. Database Initialization
-Execute the following schema in your MySQL instance:
-```sql
-CREATE DATABASE InversmentManagementSystem;
-USE InversmentManagementSystem;
-
-CREATE TABLE registration (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    regNumber INT NOT NULL,
-    name VARCHAR(255) NOT NULL
-);
-```
-
-### 2. Configure Credentials
-Update [`DatabaseConnector.java`](file:///c:/Users/fuadk/Documents/GitHub/DEMO/Database-System/src/main/java/com/softece/ims/DatabaseConnector.java) with your MySQL connection credentials.
-
-### 3. Run Application
-```bash
-./mvnw clean javafx:run
-```
-
----
-
 ## 📄 License
 Distributed under the MIT License. See `LICENSE` for more information.
 
 <div align="center">
 
-**Developed with ❤️ by Fuad**  
-*Developed by Softece*  
-*Database System | Green University of Bangladesh*
+**Developed ❤️ by Softece**
 
 </div>
